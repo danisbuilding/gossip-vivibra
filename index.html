@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gossip | Vivibra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2748; --ink-2:#4A5683; --sub:#5F6886; --rule:#E3E6EE; --ground:#F6F7FA;
+  --gold-d:#D4BD86; --gold-l:#9C7B36; --red:#A33A26;
+  --b1:#E3E9F6; --t1:#2C3E72; --b2:#E1EEF8; --t2:#2D5F8A; --b3:#E0EEE4; --t3:#2F6B40;
+  --b4:#DFF0EF; --t4:#24686F; --b5:#ECE7F5; --t5:#5B4B8A; --bl:#EAECF0; --tl:#4A5683;
+  --sans:'Schibsted Grotesk',system-ui,sans-serif; --disp:'Familjen Grotesk','Schibsted Grotesk',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --shadow:0 1px 2px rgba(27,39,72,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2vw,24px)}
+[hidden]{display:none!important}
+
+/* header */
+header{background:var(--ink);color:#F4F6FB}
+.hbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.hleft{display:flex;flex-wrap:wrap;gap:20px;align-items:center;min-width:0}
+.brand{font-size:20px;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.brand b{font-family:var(--disp);font-weight:700;letter-spacing:-.03em}
+.brand span{font-family:var(--mono);color:#B6C0DC}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;color:#B6C0DC;padding:8px 10px;min-height:40px;cursor:pointer;white-space:nowrap;display:flex;gap:5px;align-items:center;border-radius:6px 6px 0 0}
+nav.tabs button[aria-selected="true"]{color:#F4F6FB;font-weight:700;box-shadow:inset 0 -2px 0 var(--gold-d)}
+nav.tabs .badge{font-family:var(--mono);font-size:10px;color:#B6C0DC}
+.range{display:flex;border:1.5px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.range button{background:transparent;border:0;color:#B6C0DC;padding:8px 14px;min-height:36px;cursor:pointer}
+.range button[aria-pressed="true"]{background:var(--gold-d);color:var(--ink);font-weight:700}
+
+/* layout */
+main{padding:16px 0 24px;display:flex;flex-direction:column;gap:12px}
+.grid-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.row-split{display:flex;flex-wrap:wrap;gap:12px}
+.row-split > .main{flex:3 1 440px;min-width:0;display:grid}
+.row-split > .side{flex:2 1 300px;min-width:0;display:grid}
+
+/* tiles */
+.tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;min-width:0;box-shadow:var(--shadow);border:1px solid var(--rule);background:#fff}
+.tile .lab{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .num{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tile .num.long{font-size:24px}
+.tile .sub{font-family:var(--mono);font-size:11px;color:var(--sub)}
+.tile .rowx{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.tile.navy{background:var(--ink);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(27,39,72,.18)}
+.tile.navy .lab,.tile.navy .sub{color:rgba(255,255,255,.8)}
+.tile.sky{background:var(--b2);border-color:#CDE0EF}
+.tile.sky .num{color:#1E3F5E}
+.tile.sage{background:var(--b3);border-color:#CBE1D1}
+.tile.sage .num{color:#1F4A2C}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.card > h3{margin:0;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card > .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.s1 > h3{background:var(--b1);color:var(--t1)} .s1{border-color:#D1DAEE}
+.s2 > h3{background:var(--b2);color:var(--t2)} .s2{border-color:#CDE0EF}
+.s3 > h3{background:var(--b3);color:var(--t3)} .s3{border-color:#CBE1D1}
+.s4 > h3{background:var(--b4);color:var(--t4)} .s4{border-color:#C8E3E1}
+.s5 > h3{background:var(--b5);color:var(--t5)} .s5{border-color:#DCD3EE}
+.sl > h3{background:var(--bl);color:var(--tl)} .sl{border-color:#E2E4EA}
+
+/* rows */
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.kv:last-child{border-bottom:0}
+.kv .v{font-family:var(--mono);text-align:right}
+.kv .v small{color:var(--sub);font-size:12px;margin-left:6px}
+.hot{color:var(--red);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--sub);padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--rule);text-align:right}
+td.m{color:var(--ink)} td.mute{color:var(--sub)}
+.track{height:10px;background:#EEF0F6;border-radius:5px}
+.track > div{height:100%;border-radius:5px}
+.scroll{overflow-x:auto}
+.logrow{display:flex;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.logrow:last-child{border-bottom:0}
+.logrow .t{font-family:var(--mono);color:var(--tl);min-width:96px;flex-shrink:0;white-space:nowrap}
+.bars .kv .v{min-width:56px}
+.barline{display:flex;align-items:center;gap:10px;padding:5px 0}
+.barline .name{width:120px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barline .track{flex:1}
+.barline .v{font-family:var(--mono);width:64px;text-align:right}
+.speed{display:flex;flex-direction:column;gap:6px}
+.speed .top{display:flex;justify-content:space-between;font-size:14px}
+.speed .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#EEF0F6}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--sub)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.empty{color:var(--sub);font-size:13px;padding:4px 0}
+
+/* footer */
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:8px 0 28px}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;background:none;border:0;padding:0}
+.switch .trk{width:38px;height:22px;border-radius:11px;background:#D0DDD4;position:relative;transition:background .15s}
+.switch .trk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked="true"] .trk{background:var(--ink)}
+.switch[aria-checked="true"] .trk::after{left:19px}
+.foot-meta{font-family:var(--mono);font-size:12px;color:var(--sub)}
+.signout{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0;font-size:12px;font-family:var(--mono)}
+
+/* sign-in */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--ink)}
+.gate .box{background:#fff;border-radius:14px;padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.gate .brand{color:var(--ink)} .gate .brand span{color:var(--sub)}
+.gate input{font:inherit;padding:12px;border:1px solid #CDD3E2;border-radius:8px;min-height:44px;width:100%}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:44px;border-radius:8px;border:0;cursor:pointer;font-weight:600;padding:0 16px;width:100%}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #CDD3E2}
+.or{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--rule)}
+.note{font-size:13px;color:var(--sub);min-height:18px}
+.note.err{color:var(--red)}
+.demo{background:var(--gold-d);color:var(--ink);text-align:center;font-size:12px;font-family:var(--mono);padding:4px}
+.status{padding:40px 0;text-align:center;color:var(--sub)}
+@media (max-width:600px){
+  .tile .num{font-size:26px}
+  .brand{font-size:18px}
+  .logrow .t{min-width:0}
+}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo" hidden>Sample data · not Vivibra's real numbers</div>
+
+<section id="gate" class="gate" hidden>
+  <div class="box">
+    <div class="brand"><b>Gossip</b><span>| Vivibra</span></div>
+    <button id="google" class="btn ghost" type="button">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+    <div class="or">or</div>
+    <form id="linkForm">
+      <label for="email" style="display:block;font-size:13px;margin-bottom:6px">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button class="btn primary" type="submit" style="margin-top:10px">Email me a link</button>
+    </form>
+    <div id="gateNote" class="note" role="status"></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="wrap hbar">
+      <div class="hleft">
+        <div class="brand"><b>Gossip</b><span>| Vivibra</span></div>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Gossip sections"></nav>
+      </div>
+      <div class="range" id="range" role="group" aria-label="Range"></div>
+    </div>
+  </header>
+  <main class="wrap" id="view"><div class="status">Loading</div></main>
+  <div class="wrap">
+    <footer>
+      <button id="incl" class="switch" role="switch" aria-checked="true" type="button"><span class="trk"></span><span>Include this browser</span></button>
+      <span class="foot-meta"><span id="meta"></span> · <button id="signout" class="signout" type="button">sign out</button></span>
+    </footer>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+
+const SUPABASE_URL = 'https://aeqndicsdzmgugdqclrg.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFlcW5kaWNzZHptZ3VnZHFjbHJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MTUzOTYsImV4cCI6MjA4OTI5MTM5Nn0.n_El9QzSnJloTwaFAemcjUJb-6EocNnsfXDDJLh939g';
+const STATS_URL = SUPABASE_URL + '/functions/v1/gossip/stats';
+const HOME = location.origin + location.pathname;
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+const TABS = ['Overview','Reach','Hosts','Guests','Money','Speed','Log'];
+const RANGES = [['24h','24h'],['7d','7d'],['30d','30d'],['all','All']];
+const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d; }catch{ return d; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch{} } };
+let state = { tab: store.get('gossip.tab','Overview'), range: store.get('gossip.range','7d'), data: null, at: null };
+if (!TABS.includes(state.tab)) state.tab = 'Overview';
+if (!RANGES.some(r => r[0] === state.range)) state.range = '7d';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = v => (v === null || v === undefined) ? null : Number(v);
+const fmt = v => v === null || v === undefined ? '' : Number(v).toLocaleString('en-US');
+const pct = v => v === null || v === undefined ? '' : `${Number(v).toLocaleString('en-US',{maximumFractionDigits:1})}%`;
+const money = (amt, cur) => { try { return new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(amt); } catch { return `${fmt(Math.round(amt))} ${cur}`; } };
+const ms = v => v === null || v === undefined ? '' : (v >= 1000 ? `${(v/1000).toFixed(1)} s` : `${Math.round(v)} ms`);
+
+const PAGE = { landing:'Home', auth:'Sign in', auth_confirm:'Confirm', reset_password:'Reset password', legal:'Legal', dashboard:'Dashboard', event_create:'Create event', event_edit:'Edit event', event_manage:'Manage event', guest_list:'Guest list', event_guest:'Invite page', contacts:'Contacts', account:'Account', other:'Other' };
+const PLATFORM = { whatsapp:'WhatsApp', imessage:'iMessage', messenger:'Messenger', telegram:'Telegram', slack:'Slack', other:'Other' };
+const FEATURES = { paid:'Paid (Stripe)', plus_ones:'Plus-ones', location_hidden:'Hidden location', approval:'Approval', whatsapp:'WhatsApp', require_email:'Requires email', require_instagram:'Requires Instagram', description_photos:'Event photos' };
+const KIND = { host_signed_in:'Host signed in', stripe_connected:'Stripe connected', event_created:'Event created', event_deleted:'Event deleted', rsvp_going:'RSVP going', rsvp_maybe:'RSVP maybe', rsvp_cant:"RSVP can't go", rsvp_pending:'RSVP pending', rsvp_waitlisted:'RSVP waitlisted', first_going:'First Going', plus_ones_set:'Plus-ones changed', whatsapp_opt_in:'WhatsApp opt-in', phone_verified:'Phone verified', guest_photo_added:'Guest photo added', payment_pending:'Payment started', payment_paid:'Payment paid', payment_expired:'Payment expired', payment_failed:'Payment failed', refund:'Refund', payment_disputed:'Payment disputed' };
+const kindLabel = k => KIND[k] || (k && k.startsWith('rsvp_') ? 'RSVP ' + k.slice(5).replace(/_/g,' ') : k);
+
+/* ---------- auth ---------- */
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'gossip-vivibra-auth' } });
+
+function showGate(msg, isErr) {
+  $('#app').hidden = true; $('#gate').hidden = false;
+  const note = $('#gateNote'); note.textContent = msg || ''; note.className = 'note' + (isErr ? ' err' : '');
+}
+$('#google').addEventListener('click', async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: HOME } });
+  if (error) showGate("Google sign-in didn't start. Try again.", true);
+});
+$('#linkForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  if (!email) return;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: HOME } });
+  showGate(error ? "That link couldn't be sent." : 'Check your email for the link.', !!error);
+});
+$('#signout').addEventListener('click', async () => { if (!DEMO) await sb.auth.signOut(); location.replace(HOME); });
+
+/* ---------- include this browser ---------- */
+const COOKIE = 'vivibra_uncounted';
+const isUncounted = () => document.cookie.split(';').some(c => c.trim() === COOKIE + '=1');
+function paintSwitch() { $('#incl').setAttribute('aria-checked', String(!isUncounted())); }
+$('#incl').addEventListener('click', () => {
+  const dom = location.hostname.endsWith('vivibra.xyz') ? '; Domain=vivibra.xyz' : '';
+  if (isUncounted()) document.cookie = `${COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure${dom}`;
+  else document.cookie = `${COOKIE}=1; Path=/; Max-Age=34560000; SameSite=Lax; Secure${dom}`;
+  paintSwitch();
+});
+
+/* ---------- data ---------- */
+async function load() {
+  $('#view').innerHTML = '<div class="status">Loading</div>';
+  if (DEMO) { state.data = demoData(); state.at = new Date(); return render(); }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showGate();
+  $('#gate').hidden = true; $('#app').hidden = false;
+  try {
+    const r = await fetch(`${STATS_URL}?range=${encodeURIComponent(state.range)}`, { headers: { Authorization: `Bearer ${session.access_token}` }, cache: 'no-store' });
+    if (r.status === 403) { await sb.auth.signOut(); return showGate(`${session.user.email} isn't on the Gossip list.`, true); }
+    if (!r.ok) throw new Error('status ' + r.status);
+    state.data = await r.json(); state.at = new Date(); render();
+  } catch (e) {
+    $('#view').innerHTML = `<div class="status">Couldn't load the numbers. <button class="signout" type="button" id="retry">Try again</button></div>`;
+    $('#retry').addEventListener('click', load);
+  }
+}
+
+/* ---------- components ---------- */
+function tile(cls, label, num, sub, spark) {
+  if (num === '' || num === null || num === undefined) return '';
+  return `<div class="tile ${cls}"><span class="lab">${esc(label)}</span><div class="rowx"><span class="num${String(num).length > 7 ? ' long' : ''}">${esc(num)}</span>${spark || ''}</div>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`;
+}
+function card(sec, title, inner, extra='') { return `<section class="card ${sec}" ${extra}><h3>${esc(title)}</h3><div class="body">${inner}</div></section>`; }
+function kv(label, value, sub, hot) {
+  if (value === '' || value === null || value === undefined) return '';
+  return `<div class="kv"><span>${esc(label)}</span><span class="v${hot ? ' hot' : ''}">${esc(value)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></div>`;
+}
+function spark(vals, color) {
+  const v = (vals || []).map(x => Number(x) || 0); if (v.length < 2 || Math.max(...v) === 0) return '';
+  const w = 60, h = 22, mx = Math.max(...v);
+  const pts = v.map((x,i) => `${(i*(w/(v.length-1))).toFixed(1)},${(h-2-x/mx*(h-4)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function bars(obj, labels, color) {
+  const rows = Object.entries(obj || {}).filter(([,v]) => Number(v) > 0).sort((a,b) => b[1]-a[1]);
+  if (!rows.length) return '<div class="empty">Nothing yet</div>';
+  const mx = rows[0][1];
+  return rows.map(([k,v]) => `<div class="barline"><span class="name">${esc(labels?.[k] || k)}</span><div class="track"><div style="width:${Math.max(v/mx*100,2).toFixed(1)}%;background:${color}"></div></div><span class="v">${fmt(v)}</span></div>`).join('');
+}
+function daily(days) {
+  const d = days || []; if (!d.length) return '<div class="empty">Nothing yet</div>';
+  const W = 600, H = 170, bw = W / d.length;
+  const mv = Math.max(1, ...d.map(x => x.visitors || 0)), me = Math.max(1, ...d.map(x => x.events_created || 0));
+  const rects = d.map((x,i) => { const h = (x.visitors||0)/mv*(H-10); return `<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#C3CDE6"><title>${esc(x.day)}: ${fmt(x.visitors)} visitors, ${fmt(x.events_created)} events</title></rect>`; }).join('');
+  const pts = d.map((x,i) => `${(i*bw+bw/2).toFixed(1)},${(H-4-(x.events_created||0)/me*(H-28)).toFixed(1)}`).join(' ');
+  const line = d.length > 1 ? `<polyline points="${pts}" fill="none" stroke="var(--gold-l)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` : '';
+  return `<div class="legend"><span><i style="background:#C3CDE6"></i>Visitors</span><span><i style="background:var(--gold-l)"></i>Events created</span></div>
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Daily visitors and events created" style="width:100%;height:${H}px;display:block">${rects}${line}</svg>
+  <div class="axis"><span>${esc(d[0].day)}</span><span>${esc(d[d.length-1].day)}</span></div>`;
+}
+function funnel(f) {
+  const steps = f || []; if (!steps.length) return '';
+  const names = { visitors:'Visitors', signed_in:'Signed in', created_event:'Created an event', invite_opened:'Invite opened', first_going:'First Going' };
+  const colors = { visitors:'#1B2748', signed_in:'#9FB1DD', created_event:'#1B2748', invite_opened:'#9FB1DD', first_going:'var(--gold-l)' };
+  const top = Math.max(1, ...steps.map(s => s.n || 0));
+  const rows = steps.map(s => `<tr><td>${esc(names[s.step] || s.step)}</td><td class="m">${fmt(s.n)}</td><td class="m mute">${pct(s.step_pct)}</td><td class="m mute">${pct(s.pct_of_visitors)}</td><td style="width:36%">${s.n > 0 ? `<div class="track"><div style="width:${Math.max(s.n/top*100,2).toFixed(1)}%;background:${colors[s.step] || '#1B2748'}"></div></div>` : ''}</td></tr>`).join('');
+  return `<div class="scroll"><table><thead><tr><th>Step</th><th>n</th><th>step</th><th>of all</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function logList(items, max) {
+  const rows = (items || []).slice(0, max);
+  if (!rows.length) return '<div class="empty">Nothing in this range</div>';
+  return rows.map(r => { const t = String(r.at || ''); const short = max < 50 ? t.slice(5) : t; return `<div class="logrow"><span class="t">${esc(short)}</span><span>${esc(kindLabel(r.kind))}${r.detail ? ` · ${esc(r.detail)}` : ''}</span></div>`; }).join('');
+}
+function speedRow(label, o, fmtv, target) {
+  if (!o || o.p75 === null || o.p75 === undefined) return '';
+  const g = Math.max(0, Math.min(100, Number(o.good_pct) || 0));
+  return `<div class="speed"><div class="top"><span><b>${label}</b> <span class="m">${esc(fmtv(o.p75))}</span></span><span class="m" style="color:var(--sub)">${pct(o.good_pct)} good · ${fmt(o.samples)}</span></div><div class="bar" title="target ${esc(target)}"><div style="width:${g}%;background:var(--ink)"></div></div></div>`;
+}
+const clsf = v => Number(v).toFixed(2);
+function moneyLines(obj) { const e = Object.entries(obj || {}); return e.length ? e.map(([c,a]) => money(a, c)).join(' · ') : ''; }
+
+/* ---------- views ---------- */
+function vOverview(d) {
+  const t = d.tiles || {}, g = d.guests || {}, m = d.money || {}, w = d.watch || {}, s = d.speed || {};
+  const visSeries = (d.daily || []).map(x => x.visitors);
+  const collected = Object.entries(m.collected || {});
+  const tiles = [
+    tile('navy','Visitor → event', pct(t.visitor_to_event), t.unique_visitors != null ? `of ${fmt(t.unique_visitors)} visitors` : ''),
+    tile('navy','Unique visitors', fmt(t.unique_visitors), `${fmt(t.page_views)} views`, spark(visSeries, 'var(--gold-d)')),
+    tile('navy','New hosts', fmt(t.new_hosts), `${fmt(t.signed_in)} signed in`),
+    tile('navy','Events with a Going', fmt(t.events_with_going), `of ${fmt(t.events_created)} created`),
+    tile('sky','Invite views', fmt(g.invite_views), ''),
+    tile('sky','View → RSVP', pct(g.view_to_rsvp), `${fmt(g.rsvps)} RSVPs`),
+    tile('sage','Payments', fmt(m.payments_paid), m.paid_events != null ? `${fmt(m.paid_events)} paid events` : ''),
+    tile('sage','Collected', collected.length ? money(collected[0][1], collected[0][0]) : '', collected.length > 1 ? collected.slice(1).map(([c,a]) => '+ ' + money(a,c)).join(' ') : ''),
+  ].join('');
+  const watch = [
+    kv('Signed in, no event', w.signed_in_no_event?.pct != null ? pct(w.signed_in_no_event.pct) : '', w.signed_in_no_event ? fmt(w.signed_in_no_event.n) : '', (w.signed_in_no_event?.pct ?? 0) > 50),
+    kv('No RSVP after 48 h', fmt(w.events_no_rsvp_48h), 'events', (w.events_no_rsvp_48h ?? 0) > 3),
+    kv('Holds expired', pct(w.holds_expired_pct), '', (w.holds_expired_pct ?? 0) > 20),
+    kv('Dashboard LCP', ms(w.dashboard_lcp_p75), 'p75', (w.dashboard_lcp_p75 ?? 0) > 2500),
+  ].join('') || '<div class="empty">Nothing to watch</div>';
+  const speed = [speedRow('LCP', s.lcp?.overall, ms, '2.5 s'), speedRow('INP', s.inp?.overall, ms, '200 ms'), speedRow('CLS', s.cls?.overall, clsf, '0.1')].join('') || '<div class="empty">No samples yet</div>';
+  const guests = [kv('RSVPs', fmt(g.rsvps)), kv('Going', fmt(g.going), pct(g.going_share)), kv('Maybe', fmt(g.maybe)), kv("Can't go", fmt(g.cant)), kv('+1s', fmt(g.plus_ones)), kv('Photo or avatar', pct(g.photo_or_avatar_share), 'of Going')].join('');
+  const mon = [kv('Paid events', fmt(m.paid_events)), kv('Collected', moneyLines(m.collected)), kv('Stripe fees', moneyLines(m.stripe_fees)), kv('Pending → paid', pct(m.pending_to_paid)), kv('Refunds', fmt(m.refunds))].join('');
+  return `<div class="grid-tiles">${tiles}</div>
+  <div class="row-split"><div class="main">${card('s1','1 · Funnel', funnel(d.funnel))}</div><div class="side">${card('sl','Log', logList(d.log, 7))}</div></div>
+  <div class="grid-cards">${card('s2','2 · Guests', guests)}${card('s3','3 · Money', mon || '<div class="empty">No payments in this range</div>')}${card('s4','4 · Speed', speed)}${card('s5','5 · Watch', watch)}</div>
+  ${card('s1','Daily · visitors and events', daily(d.daily))}`;
+}
+function vReach(d) {
+  const t = d.tiles || {}, r = d.reach || {};
+  return `<div class="grid-tiles">${tile('navy','Unique visitors', fmt(t.unique_visitors), '', spark((d.daily||[]).map(x=>x.visitors),'var(--gold-d)'))}${tile('navy','Page views', fmt(t.page_views))}${tile('navy','Shares', fmt(t.shares))}</div>
+  ${card('s1','Daily · visitors and events', daily(d.daily))}
+  <div class="grid-cards">${card('s1','Views by page', bars(r.views_by_page, PAGE, '#1B2748'))}${card('s2','Sources', bars(r.sources, {direct:'Direct','shared link':'Shared link',other:'Other'}, '#2D5F8A'))}${card('s2','Shares by platform', bars(r.shares_by_platform, PLATFORM, 'var(--gold-l)'))}</div>`;
+}
+function vHosts(d) {
+  const t = d.tiles || {}, h = d.hosts || {}, w = d.watch || {};
+  const feats = Object.entries(h.features || {}).map(([k,v]) => kv(FEATURES[k] || k, fmt(v?.n), pct(v?.pct))).join('');
+  const themes = (h.top_themes || []).map(x => kv(x.theme, fmt(x.n))).join('') || '<div class="empty">No events in this range</div>';
+  return `<div class="grid-tiles">${tile('navy','Signed in', fmt(t.signed_in))}${tile('navy','New hosts', fmt(t.new_hosts))}${tile('navy','Events created', fmt(t.events_created))}${tile('navy','Repeat hosts', fmt(t.repeat_hosts))}</div>
+  ${card('s1','Funnel', funnel(d.funnel))}
+  <div class="grid-cards">${card('s1',`Features used · ${fmt(h.events)} events`, feats || '<div class="empty">No events in this range</div>')}${card('s1','Themes', themes)}${card('s5','Watch', [kv('Signed in, no event', pct(w.signed_in_no_event?.pct), fmt(w.signed_in_no_event?.n), (w.signed_in_no_event?.pct ?? 0) > 50), kv('No RSVP after 48 h', fmt(w.events_no_rsvp_48h), 'events'), kv('Stripe connected', fmt(h.stripe_connected), 'hosts')].join(''))}</div>`;
+}
+function vGuests(d) {
+  const g = d.guests || {};
+  return `<div class="grid-tiles">${tile('sky','Invite views', fmt(g.invite_views))}${tile('sky','RSVPs', fmt(g.rsvps))}${tile('sky','View → RSVP', pct(g.view_to_rsvp))}${tile('sky','Going share', pct(g.going_share))}${tile('sky','+1s', fmt(g.plus_ones))}</div>
+  <div class="grid-cards">${card('s2','Replies', [kv('Going', fmt(g.going)), kv('Maybe', fmt(g.maybe)), kv("Can't go", fmt(g.cant))].join(''))}${card('s2','Guest details', [kv('Photo or avatar', pct(g.photo_or_avatar_share), 'of Going'), kv('WhatsApp opt-in', fmt(g.whatsapp_opt_in)), kv('Phone verified', fmt(g.phone_verified))].join(''))}</div>`;
+}
+function vMoney(d) {
+  const m = d.money || {}; const col = Object.entries(m.collected || {});
+  return `<div class="grid-tiles">${tile('sage','Paid events', fmt(m.paid_events))}${tile('sage','Payments', fmt(m.payments_paid))}${col.map(([c,a]) => tile('sage', `Collected · ${c}`, money(a,c))).join('')}${tile('sage','Pending → paid', pct(m.pending_to_paid))}</div>
+  <div class="grid-cards">${card('s3','Fees and refunds', [kv('Stripe fees', moneyLines(m.stripe_fees)), kv('Refunds', fmt(m.refunds)), kv('Holds expired', fmt(m.holds_expired))].join('') || '<div class="empty">No payments in this range</div>')}</div>`;
+}
+function vSpeed(d) {
+  const s = d.speed || {};
+  const kinds = new Set([...Object.keys(s.lcp?.by_page || {}), ...Object.keys(s.inp?.by_page || {}), ...Object.keys(s.cls?.by_page || {})]);
+  const rows = [...kinds].map(k => `<tr><td>${esc(PAGE[k] || k)}</td><td class="m">${ms(s.lcp?.by_page?.[k]?.p75)}</td><td class="m">${ms(s.inp?.by_page?.[k]?.p75)}</td><td class="m">${s.cls?.by_page?.[k]?.p75 != null ? clsf(s.cls.by_page[k].p75) : ''}</td><td class="m mute">${fmt(s.lcp?.by_page?.[k]?.samples)}</td></tr>`).join('');
+  const overall = [speedRow('LCP', s.lcp?.overall, ms, '2.5 s'), speedRow('INP', s.inp?.overall, ms, '200 ms'), speedRow('CLS', s.cls?.overall, clsf, '0.1')].join('') || '<div class="empty">No samples yet</div>';
+  return `<div class="grid-cards">${card('s4','Overall · p75', overall + '<div class="empty">Targets: LCP 2.5 s · INP 200 ms · CLS 0.1</div>')}${card('s4','Errors by page', bars(s.errors, PAGE, 'var(--red)'))}</div>
+  ${card('s4','By page · p75', rows ? `<div class="scroll"><table><thead><tr><th>Page</th><th>LCP</th><th>INP</th><th>CLS</th><th>samples</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<div class="empty">No samples yet</div>')}`;
+}
+function vLog(d) { return card('sl', `Log · latest ${fmt((d.log||[]).length)}`, logList(d.log, 100)); }
+
+/* ---------- render ---------- */
+function render() {
+  $('#gate').hidden = true; $('#app').hidden = false;
+  const d = state.data || {};
+  const badges = { Hosts: d.tiles?.new_hosts, Guests: d.guests?.rsvps, Money: d.money?.payments_paid };
+  $('#tabs').innerHTML = TABS.map(t => `<button role="tab" type="button" aria-selected="${t === state.tab}" data-tab="${t}">${t}${badges[t] ? `<span class="badge">${fmt(badges[t])}</span>` : ''}</button>`).join('');
+  $('#range').innerHTML = RANGES.map(([k,l]) => `<button type="button" aria-pressed="${k === state.range}" data-range="${k}">${l}</button>`).join('');
+  const views = { Overview: vOverview, Reach: vReach, Hosts: vHosts, Guests: vGuests, Money: vMoney, Speed: vSpeed, Log: vLog };
+  $('#view').innerHTML = views[state.tab](d);
+  const since = d.window?.counting_from ? new Date(d.window.counting_from).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : 'not started';
+  $('#meta').textContent = `counting since ${since} · updated ${state.at ? state.at.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false}) : ''}`;
+  paintSwitch();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; state.tab = b.dataset.tab; store.set('gossip.tab', state.tab); render(); });
+$('#range').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (!b || b.dataset.range === state.range) return; state.range = b.dataset.range; store.set('gossip.range', state.range); load(); });
+sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' && !state.data) load(); });
+
+/* ---------- sample data for ?demo ---------- */
+function demoData() {
+  const days = []; const base = new Date('2026-11-23T12:00:00Z');
+  const V = [38,42,51,64,47,59,71], E = [1,2,1,3,2,2,4];
+  for (let i = 0; i < 7; i++) { const x = new Date(base.getTime() + i*864e5); days.push({ day: x.toISOString().slice(0,10), visitors: V[i], events_created: E[i] }); }
+  return {
+    window:{ from:'2026-11-23T06:00:00+00:00', to:'2026-11-30T06:00:00+00:00', counting_from:'2026-11-23T06:00:00+00:00' },
+    tiles:{ visitor_to_event:3.4, unique_visitors:372, page_views:1180, signed_in:19, new_hosts:12, events_created:15, events_with_going:11, repeat_hosts:3, shares:46 },
+    funnel:[ {step:'visitors',n:372}, {step:'signed_in',n:19,step_pct:5.1,pct_of_visitors:5.1}, {step:'created_event',n:13,step_pct:68.4,pct_of_visitors:3.5}, {step:'invite_opened',n:12,step_pct:92.3,pct_of_visitors:3.2}, {step:'first_going',n:10,step_pct:83.3,pct_of_visitors:2.7} ],
+    daily: days,
+    reach:{ views_by_page:{ event_guest:612, landing:301, dashboard:122, event_manage:88, auth:41, event_create:16 }, sources:{ direct:240, 'shared link':71, 'instagram.com':38, 'google.com':23 }, shares_by_platform:{ whatsapp:34, imessage:8, messenger:3, other:1 } },
+    hosts:{ events:15, features:{ paid:{n:3,pct:20}, plus_ones:{n:6,pct:40}, location_hidden:{n:4,pct:26.7}, approval:{n:2,pct:13.3}, whatsapp:{n:1,pct:6.7}, require_email:{n:2,pct:13.3}, require_instagram:{n:0,pct:0}, description_photos:{n:5,pct:33.3} }, top_themes:[{theme:'desert-dusk',n:4},{theme:'no theme',n:4},{theme:'agave',n:3}], stripe_connected:2 },
+    guests:{ invite_views:612, rsvps:148, view_to_rsvp:24.2, going:109, going_share:73.6, maybe:21, cant:18, plus_ones:27, photo_or_avatar_share:58.7, whatsapp_opt_in:12, phone_verified:9 },
+    money:{ paid_events:3, payments_paid:31, collected:{ MXN:24800, USD:420 }, stripe_fees:{ MXN:1180, USD:15.8 }, pending_to_paid:88.6, holds_expired:4, refunds:1 },
+    speed:{ lcp:{ overall:{p75:2100,good_pct:81,samples:204}, by_page:{ event_guest:{p75:1900,good_pct:86,samples:120}, dashboard:{p75:3400,good_pct:52,samples:31}, landing:{p75:1800,good_pct:90,samples:53} } },
+            inp:{ overall:{p75:168,good_pct:88,samples:180}, by_page:{ event_guest:{p75:144,good_pct:91,samples:104}, dashboard:{p75:232,good_pct:69,samples:29}, landing:{p75:120,good_pct:95,samples:47} } },
+            cls:{ overall:{p75:0.04,good_pct:94,samples:204}, by_page:{ event_guest:{p75:0.05,good_pct:92,samples:120}, dashboard:{p75:0.02,good_pct:97,samples:31}, landing:{p75:0.03,good_pct:96,samples:53} } },
+            errors:{ dashboard:3, event_manage:1 } },
+    watch:{ signed_in_no_event:{n:6,pct:31.6}, events_no_rsvp_48h:2, holds_expired_pct:11.4, dashboard_lcp_p75:3400 },
+    log:[ {at:'2026-11-29 20:38',kind:'payment_paid',detail:'800.00 MXN'}, {at:'2026-11-29 20:31',kind:'rsvp_going',detail:'+2'}, {at:'2026-11-29 20:12',kind:'first_going',detail:null}, {at:'2026-11-29 19:57',kind:'event_created',detail:'desert-dusk'}, {at:'2026-11-29 19:40',kind:'host_signed_in',detail:null}, {at:'2026-11-29 19:22',kind:'guest_photo_added',detail:null}, {at:'2026-11-29 18:55',kind:'rsvp_maybe',detail:null}, {at:'2026-11-29 18:41',kind:'payment_pending',detail:'800.00 MXN'}, {at:'2026-11-29 18:03',kind:'whatsapp_opt_in',detail:null}, {at:'2026-11-29 17:46',kind:'stripe_connected',detail:null} ]
+  };
+}
+
+/* ---------- start ---------- */
+if (DEMO) { $('#demoBar').hidden = false; $('#signout').textContent = 'leave demo'; }
+load();
+</script>
+</body>
+</html>
