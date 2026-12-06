@@ -230,7 +230,8 @@ const COOKIE = 'vivibra_uncounted';
 const isUncounted = () => document.cookie.split(';').some(c => c.trim() === COOKIE + '=1');
 function paintSwitch() { $('#incl').setAttribute('aria-checked', String(!isUncounted())); }
 $('#incl').addEventListener('click', () => {
-  const dom = location.hostname.endsWith('vivibra.xyz') ? '; Domain=vivibra.xyz' : '';
+  const base = ['vivibra.app', 'vivibra.xyz'].find(d => location.hostname === d || location.hostname.endsWith('.' + d));
+  const dom = base ? '; Domain=' + base : '';
   if (isUncounted()) document.cookie = `${COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure${dom}`;
   else document.cookie = `${COOKIE}=1; Path=/; Max-Age=34560000; SameSite=Lax; Secure${dom}`;
   paintSwitch();
